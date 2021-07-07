@@ -1,6 +1,15 @@
+## Overview
+
 These are API status codes that inform the user what happened when an API endpoint was called. Anything other than OK means that the data returned may not reflect the correct information. 
 
 The library includes an Enum type for these codes to make it easier to handle.
+
+### Status code types:
+
+* [Critical](https://github.com/Yora-Settlements/Yora-Lib/wiki/Yora-Status-Code#critical---catastrophic-system-failure)
+* [Fail](https://github.com/Yora-Settlements/Yora-Lib/wiki/Yora-Status-Code#fail---system-failure-but-the-system-is-still-operational)
+* [Error](https://github.com/Yora-Settlements/Yora-Lib/wiki/Yora-Status-Code#error---happens-occasionally)
+* [Info](https://github.com/Yora-Settlements/Yora-Lib/wiki/Yora-Status-Code#info---happens-frequently-usually-an-error-with-parameters)
 
 ## CRITICAL - Catastrophic system failure  
 
