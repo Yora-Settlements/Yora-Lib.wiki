@@ -3,6 +3,9 @@
 These are API status codes that inform the user what happened when an API endpoint was called. Anything other than OK means that the data returned may not reflect the correct information. 
 
 The library includes an Enum type for these codes to make it easier to handle.
+```python
+Yora.StatusCode.INSUFFICIENT_FUNDS.value # 106
+```
 
 ### Status code types:
 
@@ -13,42 +16,43 @@ The library includes an Enum type for these codes to make it easier to handle.
 
 ## CRITICAL - Catastrophic system failure  
 
-| Code | Description |
-| ---- | ----------- |
-|1|  An unknown error occurred|
+
+| Code | Enum | Description |
+| ---- | ---- | ----------- |
+|1|UNKNOWN_ERROR| An unknown error occurred|
 
 ## FAIL - System failure but the system is still operational
 
-| Code | Description |
-| ---- | ----------- |
-|10| You are not able to perform this action|
-|11| The server failed to perform this action|   
+| Code | Enum | Description |
+| ---- | ---- | ----------- |
+|10|INVALID_ACTION| You are not able to perform this action|
+|11|ACTION_FAILED| The server failed to perform this action|   
 
 ## ERROR - Happens occasionally  
 
-| Code | Description |
-| ---- | ----------- |
-|100| Wrong protocol|
-|101| You have been rate limited|
-|102| Correspondence required|
-|103| Could not find the resource specified|
-|104| The server prevented the action from occurring|
-|105| The transaction failed to settle|
-|106| You have insufficient funds to make that transfer|
-|107| You must transact a larger amount|
+| Code | Enum | Description |
+| ---- | ---- | ----------- |
+|100|WRONG_PROTOCOL| Wrong protocol|
+|101|RATE_LIMIT| You have been rate limited|
+|102|CORRESPONDENCE_REQUIRED| Correspondence required|
+|103|RESOURCE_NOT_FOUND| Could not find the resource specified|
+|104|NOT_IMPLEMENTED| The server prevented the action from occurring|
+|105|TRANSACTION_DID_NOT_SETTLE| The transaction failed to settle|
+|106|INSUFFICIENT_FUNDS| You have insufficient funds to make that transfer|
+|107|AMOUNT_TO_SMALL| You must transact a larger amount|
 
 ## INFO - Happens frequently, usually an error with parameters
 
-| Code | Description |
-| ---- | ----------- |
-|0| Ok|
-|1001| Failed to authenticate|
-|1002| The form is missing data|
-|1003| The email provided is already taken|
-|1004| This feature is unimplemented, try again later|
-|1005| This feature is under maintenance, try again later|
-|1006| Your account is locked|
-|1007| You must verify your identity before proceeding|
-|1008| The request was too large|
-|1009| Failed to validate a transaction|
-|1010| The RECAPTCHA failed, please try again|
+| Code | Enum | Description |
+| ---- | ---- | ----------- |
+|0|OK| Successful response|
+|1001|AUTHENTICATION_ERROR| Failed to authenticate|
+|1002|MISSING_DATA| The form is missing data|
+|1003|EMAIL_TAKEN| The email provided is already taken|
+|1004|NOT_IMPLEMENTED| This feature is unimplemented, try again later|
+|1005|MAINTENANCE| This feature is under maintenance, try again later|
+|1006|ACCOUNT_LOCKED| Your account is locked|
+|1007|IDENTITY_NOT_VERIFIED| You must verify your identity before proceeding|
+|1008|REQUEST_TOO_LARGE| The request was too large|
+|1009|INVALID_TRANSACTION| Failed to validate a transaction|
+|1010|RECAPTCHA_ERROR| The RECAPTCHA failed, please try again|
