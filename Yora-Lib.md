@@ -1,4 +1,3 @@
-# Yora Lib #
 Yora Lib is an open-source wrapper library for the Yora Settlements trading API designed to assist programmers in creating automated/algorithmic traders with great simplicity.
 
 The documentation for the Yora public API can be accessed [here](https://api.yora.tech/openapi).
