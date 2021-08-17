@@ -29,8 +29,34 @@ Gets information on all the markets that Yora supports by ticker.
 Information includes: 'change', 'currency', 'market_id', 'price', 'price_max', 'price_min', 'vol'
 ```python
 markets = yora_api.get_markets()
-markets[1]['GRC']['price']
+print(markets[1]['GRC']['price'])
 ```
 
+# Get Order Book #
+Gets current market orders for a specified market which can be entered as either a string or a market_id.
+The user can either view all 'buy' or 'sell' orders, or specify an order by its order number.
+The information that can be extracted includes: 'amount', and 'price'
+```python
+orders = yora_api.get_order_book('GRC/AUD')
+print(orders[1]['buy']) #gets all buy orders
+print(orders[1]['sell'][0]['price']) #gets the price of the first sell order
+```
 
+# Get Order History #
+Gets the users order history of both open and closed orders. 
+Information that can be accessed includes: "amount", "cleared", "direction", "filled", "market", "open", "price", "time_completed", "time_created", "trade_id", "trader"
+```python
+self_orders = yora_api.get_order_history()
+print(self_orders[1]['open']) #gets all the users open orders
+print(self_orders[1]['closed'][0]['amount]) #gets the first closed orders amount
+```
 
+# Trade #
+Creates a new trade, parameters include the market, direction, amount, and price.
+The market parameter can be entered as a string or market_id, and direction is specified by the provided enums `Yora.OrderType.BUY` or `Yora.OrderType.SELL`.
+The function returns a dictionary containing the trade id and the transaction id.
+```python
+trade = yora_api.trade('GRC/AUD', Yora.OrderType.BUY, 100, 0.5)
+print(trade[1]['trade_id'])
+print(trade[1]['tx_id'])
+```
