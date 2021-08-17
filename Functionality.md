@@ -60,3 +60,19 @@ trade = yora_api.trade('GRC/AUD', Yora.OrderType.BUY, 100, 0.5)
 print(trade[1]['trade_id'])
 print(trade[1]['tx_id'])
 ```
+
+# Simple Buy #
+Provides a more simple interface for the trade() function, user only needs to specify a market and the amount of AUD to spend. The amount of cryptocurrency to receive is calculated and an order is placed to buy at the current market price.
+```python
+trade = yora_api.simple_buy('GRC/AUD', 50) #place an order to buy $50 worth of GRC at the current price
+print(trade[1][trade_id])
+print(trade[1][tx_id])
+```
+
+# Simple Sell #
+Provides a more simple interface for the trade() function, user only needs to specify a market and the amount of cryptocurrency to sell. The sell is placed at the current market price.
+```python
+trade = yora_api.simple_sell('GRC/AUD', 100) #place an order to sell 100 GRC at the current price
+print(trade[1][trade_id])
+print(trade[1][tx_id])
+```
